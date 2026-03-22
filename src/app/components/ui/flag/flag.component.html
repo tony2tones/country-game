@@ -1,6 +1,18 @@
 
-<img [src]="country()?.flags?.png"
-         [alt]="country()?.flags?.alt" class="flag" />
-         
-         
+@if (!loaded()) {
+  <div class="flag-skeleton"></div>
+}
+<img
+    [src]="country()?.flags?.png"
+    [alt]="country()?.flags?.alt"
+    (load)="onFlagLoad()"
+    (error)="onFlagError($event)"
+    class="flag"
+    [class.flag-hidden]="!loaded()"
+    />
+
 <p class="display">{{ country()?.name?.common }}</p>
+
+@if(showDetials()) {
+  <p class="population">Pop: {{ country()?.population | number }}</p>
+}

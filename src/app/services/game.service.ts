@@ -29,32 +29,30 @@ export class GameService {
   }
 
   pickCountries() {
+    this.lastAnswerCorrect.set(null);
     const shuffle = [...this.countries].sort(() => Math.random() - 0.5);
     this.countryA.set(shuffle[0]);
     this.countryB.set(shuffle[1]);
   }
 
-  game(country:Country) {
+  game(country: Country): boolean {
     const a = this.countryA();
     const b = this.countryB();
 
-    if(!a || !b) return;
+    if (!a || !b) return false;
 
-    const selectedCountry: Country = country === a ? b : a;
+    const other = country === a ? b : a;
+    const isCorrect = country.population >= other.population;
 
-    const winningCountry = country.population >= selectedCountry.population ? country : selectedCountry;
-
-
-  const other = country === a ? b : a;
-  const winner = country.population >= other.population ? country : other;
-
-    if(winningCountry) {
+    if (isCorrect) {
       this.scoreService.correct();
-      this.lastAnswerCorrect.set(winningCountry);
+      this.lastAnswerCorrect.set(country);
     } else {
       this.scoreService.wrong();
+      this.lastAnswerCorrect.set(null);
     }
     this.pickCountries();
+    return isCorrect;
   }
 
     endGame() {

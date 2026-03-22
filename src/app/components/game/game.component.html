@@ -5,9 +5,17 @@
   </mat-card-header>
   @if(gameService.gameActive()) {
     <div class="country-options">
-         <app-flag (click)='gameService.game(gameService.countryA()!)'  [country]="gameService.countryA()"></app-flag>
+         <app-flag
+            (click)='guess(gameService.countryA()!)'
+            [country]="gameService.countryA()"
+            [showDetials]="!!gameService.lastAnswerCorrect()"
+            />
          <span class="vs">VS</span>
-         <app-flag (click)='gameService.game(gameService.countryB()!)'  [country]="gameService.countryB()"></app-flag>
+         <app-flag
+            [showDetials]="!!gameService.lastAnswerCorrect()"
+            (click)='guess(gameService.countryB()!)'
+            [country]="gameService.countryB()"
+            />
      </div>    
   }
   <mat-card-actions>
@@ -42,26 +50,6 @@
         </mat-card-actions>
     </mat-card>
 }
-
-<!-- @if(gameService.gameActive()) {
-    <div class="bg-amber-600 flrx flex-col">
-
-        <div>
-            <p>Country A: {{ gameService.countryA()?.name?.common }}</p>
-            <p>Country B: {{ gameService.countryB()?.name?.common }}</p>
-        </div>
-        
-        <div>
-            <app-button (click)='gameService.game(gameService.countryA()!)' [btnLabel]="'Select ' + gameService.countryA()?.name?.common" />
-
-            <app-button (click)='gameService.game(gameService.countryB()!)' [btnLabel]="'Select ' + gameService.countryB()?.name?.common" />
-        </div>
-        <p>Score: {{ scoreService.score() }}</p>
-
-        <app-button (click)="gameService.endGame()">End game</app-button>
-    </div>
-} @else { -->
-<!-- } -->
 </div>
 
     <app-button (click)="gameService.startGame()">Start game</app-button>
