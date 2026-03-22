@@ -1,0 +1,40 @@
+<div class="dashboard">
+<mat-card appearance="outlined" class="card">
+  <mat-card-header>
+    <mat-card-title> Which country has the largest population</mat-card-title>
+  </mat-card-header>
+  @if(gameService.gameActive()) {
+    <div class="country-options">
+         <p>Country A: {{ gameService.countryA()?.name?.common }}</p>
+         <p>Country B: {{ gameService.countryB()?.name?.common }}</p>
+     </div>    
+  }
+  <mat-card-actions>
+        <app-button (click)='gameService.game(gameService.countryA()!)' [btnLabel]="'Select ' + gameService.countryA()?.name?.common" />
+        <app-button (click)='gameService.game(gameService.countryB()!)' [btnLabel]="'Select ' + gameService.countryB()?.name?.common" />
+  </mat-card-actions>
+</mat-card>
+
+<!-- @if(gameService.gameActive()) {
+    <div class="bg-amber-600 flrx flex-col">
+
+        <div>
+            <p>Country A: {{ gameService.countryA()?.name?.common }}</p>
+            <p>Country B: {{ gameService.countryB()?.name?.common }}</p>
+        </div>
+        
+        <div>
+            <app-button (click)='gameService.game(gameService.countryA()!)' [btnLabel]="'Select ' + gameService.countryA()?.name?.common" />
+
+            <app-button (click)='gameService.game(gameService.countryB()!)' [btnLabel]="'Select ' + gameService.countryB()?.name?.common" />
+        </div>
+        <p>Score: {{ scoreService.score() }}</p>
+
+        <app-button (click)="gameService.endGame()">End game</app-button>
+    </div>
+} @else { -->
+
+    <app-button (click)="gameService.startGame()">Start game</app-button>
+    Previous Score: {{ scoreService.previousScore() }}
+    <!-- } -->
+</div>

@@ -1,0 +1,21 @@
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    padding: 5rem;
+    background-color: rgb(51, 55, 55);
+    align-content: center;
+    gap: 2;
+    height: 100vh;
+    color:blanchedalmond;
+}
+
+.card {
+    background-color: rgb(51, 55, 55);
+    padding: 2rem;
+}
+
+.country-options {
+    padding: 2rem;
+    font-size: large;
+    
+}

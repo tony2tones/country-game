@@ -1,0 +1,7 @@
+<div class="dashboard">
+    <app-button  (click)="createNewGame()" btnLabel="New game?" />
+
+    @if(newgame) {
+        <app-game></app-game>
+    }
+</div>
