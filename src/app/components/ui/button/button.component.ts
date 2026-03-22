@@ -9,6 +9,5 @@ import {MatButtonModule} from '@angular/material/button';
 })
 export class ButtonComponent {
   btnLabel = input<string>('Select')
- 
-
+  flagUrl = input<string | null | undefined>(null)
 }

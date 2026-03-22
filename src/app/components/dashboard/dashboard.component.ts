@@ -9,7 +9,6 @@ import { ButtonComponent } from '../ui/button/button.component';
   selector: 'app-dashboard',
   imports: [GameComponent, MatSlideToggleModule, ButtonComponent],
   templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.css'
 })
 export class DashboardComponent {
   router = inject(Router);

@@ -13,6 +13,7 @@ export class GameService {
 
   countryA = signal<Country | null>(null);
   countryB = signal<Country | null>(null);
+  lastAnswerCorrect = signal<Country | null>(null);
   gameActive = signal(false);
   
   constructor() { 
@@ -39,10 +40,17 @@ export class GameService {
 
     if(!a || !b) return;
 
-    const correctAnswer = country.population >= (country === a ? b.population : a.population);
+    const selectedCountry: Country = country === a ? b : a;
 
-    if(correctAnswer) {
+    const winningCountry = country.population >= selectedCountry.population ? country : selectedCountry;
+
+
+  const other = country === a ? b : a;
+  const winner = country.population >= other.population ? country : other;
+
+    if(winningCountry) {
       this.scoreService.correct();
+      this.lastAnswerCorrect.set(winningCountry);
     } else {
       this.scoreService.wrong();
     }

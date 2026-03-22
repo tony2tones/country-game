@@ -1,0 +1,16 @@
+.display {
+    text-align: center;
+    font-size: x-large;
+}
+
+.flag {
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+    border-radius: 4px;
+}
+
+.flag:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 16px 4px rgba(229, 57, 53, 0.6);
+    filter: brightness(1.15);
+}
