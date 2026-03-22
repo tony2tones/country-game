@@ -1,3 +1,5 @@
-<button matButton >
-    {{ btnLabel() }}
+<button matButton class="button"
+    [class.has-flag]="flagUrl()"
+    [style.background-image]="flagUrl() ? 'url(' + flagUrl() + ')' : null">
+    <span class="btn-label">{{ btnLabel() }}</span>
 </button>
